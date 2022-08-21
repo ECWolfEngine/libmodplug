@@ -1,14 +1,17 @@
-cmake_minimum_required(VERSION 2.8.12)
+# ECWolf: Change version requirement
+cmake_minimum_required(VERSION 2.8.12...3.21)
+cmake_policy(SET CMP0048 NEW) # ECWolf: Suppress irrelevant issue
 
 project(libmodplug)
 
 set(VERSION "0.8.9.1")
 
-option(BUILD_SHARED_LIBS "Build Shared Library (DLL)" OFF)
-option(EXPORT_CXX "Export C++ interface from library" ON)
-option(MIDIFMT_SUPPORT "Enable midi formats support" OFF)
-option(WAV_SUPPORT "Enable wav formats support" OFF)
-option(MMCMP_SUPPORT "Enable mmcmp and pp20 decompression support" ON)
+# ECWolf: Set options for vendoring
+set(BUILD_SHARED_LIBS OFF)
+set(EXPORT_CXX ON)
+set(MIDIFMT_SUPPORT OFF)
+set(WAV_SUPPORT OFF)
+set(MMCMP_SUPPORT ON)
 
 add_definitions(-DMODPLUG_BUILD)
 if(MIDIFMT_SUPPORT)
