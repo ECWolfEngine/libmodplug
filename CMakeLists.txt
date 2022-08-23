@@ -165,6 +165,9 @@ if (BUILD_SHARED_LIBS)
   if(MATH_LIB)
     target_link_libraries(modplug m)
   endif()
+else()
+  # ECWolf: Consumers need to define MODPLUG_STATIC as well
+  target_compile_definitions(modplug INTERFACE -DMODPLUG_STATIC)
 endif()
 
 # install the library:
